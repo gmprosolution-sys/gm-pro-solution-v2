@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import About from "./About";
 import Services from "./pages/Services";
 import Values from "./pages/Values";
+import Faq from "./pages/Faq";
 import Contact from "./Contact";
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
       <About />
       <Services />
       <Values />
+      <Faq />
       <Contact />
     </LanguageProvider>
   );

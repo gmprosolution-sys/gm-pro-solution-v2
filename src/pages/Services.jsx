@@ -23,6 +23,16 @@ const Services = () => {
           </div>
         ))}
       </div>
+
+      {/* Florida Statutes 117.05(10): aviso obligatorio, en inglés y en español */}
+      <div className="mt-12 mx-6 md:mx-auto max-w-4xl border-2 border-white rounded-2xl p-6 text-lg font-bold leading-relaxed">
+        <p lang="en">
+          I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE.
+        </p>
+        <p lang="es" className="mt-4">
+          NO SOY ABOGADA AUTORIZADA PARA EJERCER LA ABOGACÍA EN EL ESTADO DE FLORIDA, Y NO PUEDO DAR ASESORÍA LEGAL NI ACEPTAR HONORARIOS POR ASESORÍA LEGAL.
+        </p>
+      </div>
     </section>
   );
 }
