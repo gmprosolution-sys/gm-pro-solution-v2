@@ -1,5 +1,5 @@
 // src/pages/Home.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import heroImage from "/images/business-man-watch.jpg";
@@ -24,6 +24,13 @@ export default function Home() {
     message: "",
     file: null,
   });
+
+  // Preguntas y Respuestas abre aquí el formulario de cada servicio
+  useEffect(() => {
+    const openForm = (e) => setSelectedService(e.detail);
+    window.addEventListener("open-request-form", openForm);
+    return () => window.removeEventListener("open-request-form", openForm);
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -232,6 +239,9 @@ export default function Home() {
                     onChange={handleChange}
                     className="w-full"
                   />
+                  <p className="mt-2 text-sm font-semibold text-red-700">
+                    No envíes aquí tu Seguro Social ni datos bancarios. / Do not send your Social Security number or bank information here.
+                  </p>
                 </div>
 
                 {/* BUTTONS */}
