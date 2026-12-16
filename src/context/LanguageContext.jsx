@@ -10,7 +10,7 @@ const translations = {
     contactAppraisal: "Valoración e Inspección",
     contactTaxNotary: "Servicios de Notaría y Taxes",
     contactTax: "Preparación de Impuestos",
-    contactNotary: "Servicios de Notaría",
+    contactNotary: "Servicios de Notary Public (Florida)",
     contactDocs: "Trámites y Documentos",
     contactUs: "Contáctanos",
     home: "Inicio",
@@ -30,8 +30,8 @@ const translations = {
     servicesTitle: "Nuestros Servicios",
     serviceAppraisalDesc: "Inspecciones y valoraciones profesionales de vehículos.",
     serviceTaxDesc: "Preparación de impuestos eficiente y confiable.",
-    serviceNotaryDesc: "Servicios de notaría certificados, con licencia presencial y de Notarización Remota en Línea (RON).",
-    serviceDocsDesc: "Gestión de trámites, traducciones y documentación legal para individuos y negocios.",
+    serviceNotaryDesc: "Notarizaciones en persona y en línea (RON).",
+    serviceDocsDesc: "Ayuda con formularios, traducciones y trámites para individuos y negocios.",
 
     // Values section
     ourValues: "Nuestros Valores",
