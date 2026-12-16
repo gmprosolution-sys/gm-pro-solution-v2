@@ -25,7 +25,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-[#0b264b] text-white text-center">
+    <section id="contact-form" className="py-20 bg-[#0b264b] text-white text-center">
       <h2 className="text-3xl font-bold mb-4">{t.contactTitle}</h2>
       <p className="text-gray-300 mb-8">{t.contactSubtitle}</p>
       <form onSubmit={handleSubmit} className="max-w-lg mx-auto">
