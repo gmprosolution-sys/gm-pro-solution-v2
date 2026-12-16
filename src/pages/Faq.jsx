@@ -24,6 +24,7 @@ const faqs = {
         a: "Identificación con foto, Seguro Social o ITIN de todos los que van en la declaración, formularios W-2 y 1099, y la declaración del año pasado. Si tuviste seguro del Marketplace, trae también el 1095-A.",
         links: [
           { label: "Ver la lista completa", href: "/documentos-taxes-2026.html" },
+          { label: "Checklist in English", href: "/tax-documents-2026.html" },
           { label: "Formulario de taxes", form: "Tax Services" },
         ],
       },
@@ -79,7 +80,7 @@ const faqs = {
         q: "What documents do I need for my taxes?",
         a: "Photo ID, the Social Security number or ITIN of everyone on the return, W-2 and 1099 forms, and last year's return. If you had Marketplace insurance, bring Form 1095-A too.",
         links: [
-          { label: "Full checklist (in Spanish)", href: "/documentos-taxes-2026.html" },
+          { label: "See the full checklist", href: "/tax-documents-2026.html" },
           { label: "Tax request form", form: "Tax Services" },
         ],
       },
