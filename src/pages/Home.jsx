@@ -8,8 +8,65 @@ import taxImage from "/images/tax.jpg";
 import notaryImage from "/images/notary.jpg";
 import submitLead from "../lib/submitLead";
 
+const formText = {
+  es: {
+    titles: {
+      "Auto Damage Appraisal": "Formulario de inspección de daños",
+      "Tax Services": "Formulario de taxes",
+      "Notary Services": "Formulario de notary",
+    },
+    client: "Información del cliente",
+    name: "Nombre",
+    email: "Correo electrónico",
+    phone: "Teléfono",
+    vehicle: "Información del vehículo",
+    year: "Año",
+    make: "Marca",
+    model: "Modelo",
+    color: "Color",
+    damage: "Descripción de los daños",
+    loss: "¿Qué pasó?",
+    message: "Mensaje adicional",
+    upload: "Sube documentos o fotos:",
+    warning: "No envíes aquí tu Seguro Social ni datos bancarios.",
+    exit: "Salir",
+    send: "Enviar",
+    ok: "✅ ¡Gracias! Recibimos tu información.",
+    error: "⚠️ No se pudo enviar. Inténtalo otra vez o llámanos al (407) 509-9595.",
+    other: "English",
+  },
+  en: {
+    titles: {
+      "Auto Damage Appraisal": "Auto Damage Appraisal Request Form",
+      "Tax Services": "Tax Services Request Form",
+      "Notary Services": "Notary Services Request Form",
+    },
+    client: "Client Information",
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    vehicle: "Vehicle Information",
+    year: "Year",
+    make: "Make",
+    model: "Model",
+    color: "Color",
+    damage: "Damage Description",
+    loss: "Fact of Loss",
+    message: "Additional Message",
+    upload: "Upload documents or photos:",
+    warning: "Do not send your Social Security number or bank information here.",
+    exit: "Exit",
+    send: "Send",
+    ok: "✅ Thank you! Your information has been submitted successfully.",
+    error: "⚠️ Something went wrong sending your request. Please try again or call us.",
+    other: "Español",
+  },
+};
+
 export default function Home() {
   const [selectedService, setSelectedService] = useState(null);
+  const [formLanguage, setFormLanguage] = useState("en");
+  const f = formText[formLanguage];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,7 +84,10 @@ export default function Home() {
 
   // Preguntas y Respuestas abre aquí el formulario de cada servicio
   useEffect(() => {
-    const openForm = (e) => setSelectedService(e.detail);
+    const openForm = (e) => {
+      setFormLanguage(e.detail.language);
+      setSelectedService(e.detail.service);
+    };
     window.addEventListener("open-request-form", openForm);
     return () => window.removeEventListener("open-request-form", openForm);
   }, []);
@@ -44,9 +104,9 @@ export default function Home() {
     e.preventDefault();
     try {
       await submitLead({ formType: selectedService, ...formData });
-      alert("✅ Thank you! Your information has been submitted successfully.");
+      alert(f.ok);
     } catch (error) {
-      alert("⚠️ Something went wrong sending your request. Please try again or call us.");
+      alert(f.error);
     }
     setSelectedService(null);
   };
@@ -105,7 +165,10 @@ export default function Home() {
             id={service.id}
             whileHover={{ scale: 1.05 }}
             className="bg-white text-gray-900 p-6 rounded-2xl shadow-lg cursor-pointer"
-            onClick={() => setSelectedService(service.name)}
+            onClick={() => {
+              setFormLanguage("en");
+              setSelectedService(service.name);
+            }}
           >
             <img
               src={service.img}
@@ -141,32 +204,39 @@ export default function Home() {
             className="fixed inset-0 flex items-center justify-center bg-black/70 z-50"
           >
             <motion.div className="bg-white text-gray-800 p-8 rounded-2xl w-11/12 max-w-lg shadow-xl overflow-y-auto max-h-[90vh]">
+              <button
+                type="button"
+                onClick={() => setFormLanguage(formLanguage === "es" ? "en" : "es")}
+                className="block ml-auto mb-2 text-blue-700 font-semibold underline"
+              >
+                {f.other}
+              </button>
               <h2 className="text-2xl font-bold mb-4 text-center">
-                {selectedService} Request Form
+                {f.titles[selectedService]}
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* CLIENT INFO */}
                 <div>
-                  <h3 className="font-semibold mb-1">📋 Client Information</h3>
+                  <h3 className="font-semibold mb-1">📋 {f.client}</h3>
                   <input
                     name="name"
                     onChange={handleChange}
-                    placeholder="Name"
+                    placeholder={f.name}
                     className="w-full border p-2 rounded mb-2"
                     required
                   />
                   <input
                     name="email"
                     onChange={handleChange}
-                    placeholder="Email"
+                    placeholder={f.email}
                     className="w-full border p-2 rounded mb-2"
                     required
                   />
                   <input
                     name="phone"
                     onChange={handleChange}
-                    placeholder="Phone"
+                    placeholder={f.phone}
                     className="w-full border p-2 rounded"
                   />
                 </div>
@@ -174,7 +244,7 @@ export default function Home() {
                 {/* VEHICLE INFO */}
                 {selectedService === "Auto Damage Appraisal" && (
                   <>
-                    <h3 className="font-semibold mb-1">🚗 Vehicle Information</h3>
+                    <h3 className="font-semibold mb-1">🚗 {f.vehicle}</h3>
                     <input
                       name="vin"
                       onChange={handleChange}
@@ -184,37 +254,37 @@ export default function Home() {
                     <input
                       name="year"
                       onChange={handleChange}
-                      placeholder="Year"
+                      placeholder={f.year}
                       className="w-full border p-2 rounded mb-2"
                     />
                     <input
                       name="make"
                       onChange={handleChange}
-                      placeholder="Make"
+                      placeholder={f.make}
                       className="w-full border p-2 rounded mb-2"
                     />
                     <input
                       name="model"
                       onChange={handleChange}
-                      placeholder="Model"
+                      placeholder={f.model}
                       className="w-full border p-2 rounded mb-2"
                     />
                     <input
                       name="color"
                       onChange={handleChange}
-                      placeholder="Color"
+                      placeholder={f.color}
                       className="w-full border p-2 rounded mb-2"
                     />
                     <textarea
                       name="damage"
                       onChange={handleChange}
-                      placeholder="Damage Description"
+                      placeholder={f.damage}
                       className="w-full border p-2 rounded mb-2"
                     />
                     <textarea
                       name="loss"
                       onChange={handleChange}
-                      placeholder="Fact of Loss"
+                      placeholder={f.loss}
                       className="w-full border p-2 rounded mb-2"
                     />
                   </>
@@ -224,14 +294,14 @@ export default function Home() {
                 <textarea
                   name="message"
                   onChange={handleChange}
-                  placeholder="Additional Message"
+                  placeholder={f.message}
                   className="w-full border p-2 rounded mb-2"
                 />
 
                 {/* FILE UPLOAD */}
                 <div>
                   <label className="block font-semibold mb-1">
-                    Upload documents or photos:
+                    {f.upload}
                   </label>
                   <input
                     type="file"
@@ -240,7 +310,7 @@ export default function Home() {
                     className="w-full"
                   />
                   <p className="mt-2 text-sm font-semibold text-red-700">
-                    No envíes aquí tu Seguro Social ni datos bancarios. / Do not send your Social Security number or bank information here.
+                    {f.warning}
                   </p>
                 </div>
 
@@ -251,13 +321,13 @@ export default function Home() {
                     onClick={() => setSelectedService(null)}
                     className="bg-gray-400 hover:bg-gray-500 text-white px-4 py-2 rounded"
                   >
-                    Exit
+                    {f.exit}
                   </button>
                   <button
                     type="submit"
                     className="bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded"
                   >
-                    Send
+                    {f.send}
                   </button>
                 </div>
               </form>

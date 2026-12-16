@@ -29,6 +29,14 @@ const faqs = {
         ],
       },
       {
+        q: "Trabajo por mi cuenta y me pagan en cash. ¿Qué hago si no tengo pruebas?",
+        a: "Todo ingreso se declara, aunque te paguen en cash y no recibas un 1099. Si ganaste $400 o más por tu cuenta, después de gastos, tienes que presentar taxes. Si no llevaste un registro, podemos ayudarte a reconstruirlo con lo que tengas: depósitos del banco, pagos por Zelle o Cash App, mensajes con clientes, tu calendario de trabajos y recibos de materiales. No podemos inventar ni adivinar cantidades.",
+        links: [
+          { label: "Ver qué puedes traer", href: "/documentos-taxes-2026.html#cash" },
+          { label: "Formulario de taxes", form: "Tax Services" },
+        ],
+      },
+      {
         q: "¿Puedo enviar mi Seguro Social por texto o correo electrónico?",
         a: "No. Para proteger tu información, trae tus documentos en persona o pídenos un enlace seguro. Tampoco los escribas en el formulario de esta página.",
       },
@@ -85,6 +93,14 @@ const faqs = {
         ],
       },
       {
+        q: "I work for myself and get paid in cash. What if I have no proof?",
+        a: "All income must be reported, even if you are paid in cash and never receive a 1099. If you made $400 or more working for yourself, after expenses, you have to file a tax return. If you did not keep records, we can help you rebuild them from what you have: bank deposits, Zelle or Cash App payments, messages with clients, your work calendar and receipts for materials. We cannot make up or guess amounts.",
+        links: [
+          { label: "See what you can bring", href: "/tax-documents-2026.html#cash" },
+          { label: "Tax request form", form: "Tax Services" },
+        ],
+      },
+      {
         q: "Can I send my Social Security number by text or email?",
         a: "No. To protect your information, bring your documents in person or ask us for a secure link. Please don't type them into the form on this page either.",
       },
@@ -120,8 +136,8 @@ const faqs = {
 const buttonClass = "bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded";
 
 // Home.jsx escucha este evento y abre el formulario del servicio
-const openForm = (service) =>
-  window.dispatchEvent(new CustomEvent("open-request-form", { detail: service }));
+const openForm = (service, language) =>
+  window.dispatchEvent(new CustomEvent("open-request-form", { detail: { service, language } }));
 
 const Faq = () => {
   const { language } = useLanguage();
@@ -139,7 +155,7 @@ const Faq = () => {
               <div className="mt-4 flex flex-wrap gap-3">
                 {item.links.map((link) =>
                   link.form ? (
-                    <button key={link.label} type="button" onClick={() => openForm(link.form)} className={buttonClass}>
+                    <button key={link.label} type="button" onClick={() => openForm(link.form, language)} className={buttonClass}>
                       {link.label}
                     </button>
                   ) : (
